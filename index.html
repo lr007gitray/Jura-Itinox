@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#000000">
+    <title>ITINOX - Talonário Digital</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <!-- Seu arquivo de imagem oficial do Leão (coloque logo.png na mesma pasta) -->
+    <img src="logo.png" alt="Logo ITINOX" class="logo-img" onerror="this.style.display='none'">
+    <h1>ITINOX</h1>
+    <p>Detalhes de bom gosto</p>
+    <div class="sub-header">
+        Criação de Ferramentas Pequenas &amp; Médias<br>
+        Confecção de Acessórios &amp; Peças <br>Convencionais / Personalizados
+    </div>
+</header>
+
+<nav class="nav-tabs">
+    <button id="tabNovo" class="active" onclick="mudarAba('novo')">NOVO PEDIDO</button>
+    <button id="tabHistorico" onclick="mudarAba('historico')">HISTÓRICO</button>
+    <button id="tabBackup" onclick="mudarAba('backup')">BACKUP</button>
+</nav>
+
+<main class="container">
+    <!-- ABA 1: NOVO PEDIDO -->
+    <section id="secNovo">
+        <div class="card">
+            <div class="grid-2">
+                <div>
+                    <label for="numPedido">PEDIDO Nº</label>
+                    <input type="text" id="numPedido" readonly>
+                </div>
+                <div>
+                    <label for="dataPedido">DATA</label>
+                    <input type="date" id="dataPedido">
+                </div>
+            </div>
+            <div class="grid-2 mt-10">
+                <div>
+                    <label for="vendedor">VENDEDOR</label>
+                    <input type="text" id="vendedor" value="Jurandir">
+                </div>
+                <div>
+                    <label for="fornecedor">FORNECEDOR</label>
+                    <input type="text" id="fornecedor" value="ITINOX">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 class="section-title">Dados do Cliente</h3>
+            <div class="mb-8">
+                <label for="clienteNome">CLIENTE</label>
+                <input type="text" id="clienteNome" placeholder="Nome completo ou Razão Social">
+            </div>
+            <div class="grid-2 mb-8">
+                <div>
+                    <label for="clienteCnpj">CNPJ / CPF</label>
+                    <input type="text" id="clienteCnpj" placeholder="000.000.000-00">
+                </div>
+                <div>
+                    <label for="clienteIe">INSCR. ESTADUAL</label>
+                    <input type="text" id="clienteIe" placeholder="Opcional">
+                </div>
+            </div>
+            <div class="grid-3 mb-8">
+                <div>
+                    <label for="clienteEnd">ENDEREÇO</label>
+                    <input type="text" id="clienteEnd" placeholder="Rua / Av.">
+                </div>
+                <div>
+                    <label for="clienteNum">Nº</label>
+                    <input type="text" id="clienteNum" placeholder="Nº">
+                </div>
+                <div>
+                    <label for="clienteBairro">BAIRRO</label>
+                    <input type="text" id="clienteBairro" placeholder="Bairro">
+                </div>
+            </div>
+            <div class="grid-3 mb-8">
+                <div>
+                    <label for="clienteMun">MUNICÍPIO</label>
+                    <input type="text" id="clienteMun" placeholder="Cidade">
+                </div>
+                <div>
+                    <label for="clienteEst">ESTADO</label>
+                    <input type="text" id="clienteEst" placeholder="SP" maxlength="2">
+                </div>
+                <div>
+                    <label for="clienteCep">CEP</label>
+                    <input type="text" id="clienteCep" placeholder="00000-000">
+                </div>
+            </div>
+            <div class="grid-2 mb-8">
+                <div>
+                    <label for="clienteTel">TELEFONE / FAX</label>
+                    <input type="tel" id="clienteTel" placeholder="(11) 99999-9999">
+                </div>
+                <div>
+                    <label for="clienteEmail">E-MAIL</label>
+                    <input type="email" id="clienteEmail" placeholder="cliente@email.com">
+                </div>
+            </div>
+            <div class="grid-3">
+                <div>
+                    <label for="clienteContato">CONTATO</label>
+                    <input type="text" id="clienteContato" placeholder="Pessoa">
+                </div>
+                <div>
+                    <label for="clienteCond">CONDIÇÕES</label>
+                    <input type="text" id="clienteCond" placeholder="Ex: 30 dias">
+                </div>
+                <div>
+                    <label for="clienteTransp">TRANSPORTE</label>
+                    <input type="text" id="clienteTransp" placeholder="Ex: Próprio">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="row-between mb-8">
+                <h3 class="section-title flex-1 m-0">Itens do Pedido</h3>
+                <button type="button" class="btn btn-black btn-sm ml-8" onclick="adicionarLinha()">+ ITEM</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:55px;">QUANT.</th>
+                            <th style="width:55px;">UNID.</th>
+                            <th style="width:65px;">CÓDIGO</th>
+                            <th>DESCRIÇÃO</th>
+                            <th style="width:85px;">UNIT. (R$)</th>
+                            <th style="width:85px;">TOTAL</th>
+                            <th style="width:35px;">X</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaItens"></tbody>
+                </table>
+            </div>
+
+            <div class="grid-2 mt-12 align-center">
+                <div>
+                    <label for="loteInfo">LOTE (1ª VIA)</label>
+                    <input type="text" id="loteInfo" placeholder="Nº do Lote">
+                    <p class="aviso-risco">As mercadorias viajam por conta e risco do(s) comprador(es)</p>
+                </div>
+                <div class="total-box">
+                    <span>TOTAL GERAL</span>
+                    <strong id="totalGeral">R$ 0,00</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTÕES DE AÇÃO: RASCUNHO, IMAGEM E PDF -->
+        <div class="grid-3">
+            <button type="button" class="btn btn-gray" onclick="salvarPedido('Rascunho')">RASCUNHO</button>
+            <button type="button" class="btn btn-outline" onclick="finalizarImagem()">SALVAR IMAGEM</button>
+            <button type="button" class="btn btn-black" onclick="finalizarEGerar()">GERAR PDF</button>
+        </div>
+    </section>
+
+    <!-- ABA 2: HISTÓRICO -->
+    <section id="secHistorico" class="hidden">
+        <div class="card">
+            <h3 class="section-title">Pedidos Salvos no Aparelho</h3>
+            <input type="text" id="buscaHistorico" placeholder="Buscar por cliente ou número..." onkeyup="renderizarHistorico()" class="mb-8">
+            <div id="listaHistorico"></div>
+        </div>
+    </section>
+
+    <!-- ABA 3: BACKUP -->
+    <section id="secBackup" class="hidden">
+        <div class="card">
+            <h3 class="section-title">Cópia de Segurança Local</h3>
+            <p class="texto-info">Os pedidos ficam salvos na memória interna deste aparelho sem precisar de internet. Exporte uma cópia de segurança regularmente para guardar no WhatsApp ou Google Drive:</p>
+            <button type="button" class="btn btn-black mb-8" onclick="exportarBackup()">EXPORTAR BACKUP (.JSON)</button>
+            <label for="arquivoRestore" class="mt-12">RESTAURAR BACKUP ANTERIOR:</label>
+            <input type="file" id="arquivoRestore" accept=".json" onchange="importarBackup(event)">
+        </div>
+    </section>
+</main>
+
+<!-- ÁREA OCULTA PARA IMPRESSÃO / GERAÇÃO DO PDF A4 -->
+<div id="areaImpressao" class="hidden"></div>
+
+<footer>
+    ITINOX – Detalhes de bom gosto &nbsp;|&nbsp; 11 94794-7432
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
+

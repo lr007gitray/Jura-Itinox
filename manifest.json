@@ -1,0 +1,10 @@
+{
+  "name": "ITINOX - Talonário Digital",
+  "short_name": "ITINOX",
+  "description": "Talonário Digital exclusivo do Sr. Jurandir",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "orientation": "portrait"
+}
