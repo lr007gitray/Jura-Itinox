@@ -1,11 +1,11 @@
 const CACHE_NAME = 'itinox-talonario-v3';
 const ASSETS = [
-  './',
-  './index.html',
-  './style.css',
-  './app.js',
-  './manifest.json',
-  './logo.png'
+  '/Jura-Itinox/',
+  '/Jura-Itinox/index.html',
+  '/Jura-Itinox/style.css',
+  '/Jura-Itinox/app.js',
+  '/Jura-Itinox/manifest.json',
+  '/Jura-Itinox/logo.png'
 ];
 
 self.addEventListener('install', event => {
